@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "title": "Fahdii Portfolio",
+    "type": "Developer Portfolio",
+    "type_slug": "portfolio",
+    "featured": true,
+    "date": "2024-11-01",
+    "description": "Personal portfolio for a developer showcasing projects, skills, and work history. Clean, fast, and custom-designed from scratch — no templates.",
+    "long_description": "A fully custom developer portfolio built without templates or page builders. The site features a project showcase, skills section, timeline, and contact form. Optimised for Core Web Vitals with a perfect Lighthouse score.",
+    "tech": ["HTML", "CSS", "JavaScript", "Vercel"],
+    "emoji": "🚀",
+    "live": "https://ukfahdii.vercel.app/",
+    "github": null,
+    "client": "Fahad (Co3er)",
+    "status": "live",
+    "metrics": {
+      "lighthouse": 99,
+      "load_time_ms": 480
+    }
+  },
+  {
+    "id": 2,
+    "title": "SaadAhmadMusic",
+    "type": "Music Artist Website",
+    "type_slug": "web",
+    "featured": true,
+    "date": "2024-10-15",
+    "description": "Full website for a music artist built in Next.js. Includes an embedded music player, upcoming shows, gallery, and links to all streaming platforms.",
+    "long_description": "A complete web presence for singer Saad Ahmad. Built with Next.js and deployed on Vercel, the site features an integrated music player, a gig calendar, a photo and video gallery, and deep links to all major streaming platforms. The dark, cinematic aesthetic was custom-designed to match the artist's brand.",
+    "tech": ["Next.js", "React", "CSS Modules", "Vercel"],
+    "emoji": "🎵",
+    "live": "https://saad-ahmad-music.vercel.app/",
+    "github": null,
+    "client": "Saad Ahmad",
+    "status": "live",
+    "metrics": {
+      "lighthouse": 95,
+      "load_time_ms": 620
+    }
+  },
+  {
+    "id": 3,
+    "title": "Co3erMail (DropMail)",
+    "type": "Utility Tool",
+    "type_slug": "tool",
+    "featured": true,
+    "date": "2024-09-01",
+    "description": "Instant disposable email service. Zero sign-up, zero data retention, zero tracking. Built for anonymous verifications with a developer API.",
+    "long_description": "A privacy-first temporary email service. Users get an instant disposable inbox — no registration, no passwords, and no data stored after session end. Built on serverless functions with a clean, fast UI. Includes a REST API for developers who need to integrate disposable emails into their own applications.",
+    "tech": ["Node.js", "Serverless", "REST API", "Vercel"],
+    "emoji": "📩",
+    "live": "https://dropmail1.vercel.app/",
+    "github": null,
+    "client": "Co3er Development (internal)",
+    "status": "live",
+    "metrics": {
+      "uptime_pct": 99.9,
+      "api_requests_month": 1200
+    }
+  },
+  {
+    "id": 4,
+    "title": "Talha VFX Portfolio",
+    "type": "VFX Portfolio",
+    "type_slug": "portfolio",
+    "featured": true,
+    "date": "2025-01-10",
+    "description": "Portfolio for a VFX editor and content creator. Features a project showcase, blog, and a cinematic visual experience that matches the quality of the work.",
+    "long_description": "A visually rich portfolio for VFX artist Talha. The site leads with full-bleed video showreels, a filterable project grid, and a blog section for behind-the-scenes content. Custom motion design and transitions were created to reflect the artist's craft.",
+    "tech": ["HTML", "CSS", "GSAP", "Vercel"],
+    "emoji": "🎬",
+    "live": "https://talhaavaan.vercel.app/",
+    "github": null,
+    "client": "Talha (Co3er)",
+    "status": "building",
+    "metrics": {}
+  }
+]

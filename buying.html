@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Unlock Template — Co3er Development</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8ff4d'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%230a0a0a'>C3</text></svg>"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+<script src="assets/js/transitions.js"></script>
+<style>
+body{min-height:100vh;background:var(--surface-0);}
+.buy-page{min-height:100vh;display:flex;flex-direction:column;}
+
+/* NAV */
+.buy-nav{height:60px;border-bottom:1px solid var(--border-0);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(10,10,10,.9);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+.buy-nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink-0);font-weight:700;font-size:16px;letter-spacing:-.02em;}
+.buy-nav-logo-mark{width:28px;height:28px;background:var(--accent);color:#0a0a0a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;font-family:var(--font-mono);}
+.buy-back-btn{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:var(--t-sm);text-decoration:none;padding:7px 14px;border:1px solid var(--border-1);border-radius:var(--r-md);transition:all .12s;background:var(--surface-1);}
+.buy-back-btn:hover{color:var(--ink-0);border-color:var(--border-2);}
+.buy-back-btn svg{width:13px;height:13px;}
+
+/* HERO */
+.buy-hero{padding:64px 24px 48px;text-align:center;position:relative;overflow:hidden;}
+.buy-hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(232,255,77,.06),transparent 70%);pointer-events:none;}
+.buy-hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;background:var(--accent-muted);border:1px solid var(--accent-ring);border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;color:var(--accent);font-family:var(--font-mono);letter-spacing:.06em;margin-bottom:20px;}
+.buy-hero-title{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.04em;color:var(--ink-0);margin-bottom:10px;line-height:1.1;}
+.buy-hero-sub{font-size:var(--t-base);color:var(--ink-3);max-width:480px;margin:0 auto;}
+.project-name-display{color:var(--accent);}
+
+/* MAIN GRID */
+.buy-main{max-width:1000px;margin:0 auto;padding:0 24px 80px;width:100%;display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;}
+
+/* PLANS */
+.plans-section{}
+.plans-title{font-size:var(--t-lg);font-weight:700;color:var(--ink-0);letter-spacing:-.02em;margin-bottom:4px;}
+.plans-sub{font-size:var(--t-sm);color:var(--ink-3);margin-bottom:24px;}
+.plans-grid{display:flex;flex-direction:column;gap:12px;}
+
+.plan-card{background:var(--surface-1);border:2px solid var(--border-0);border-radius:var(--r-xl);padding:22px 24px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.plan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .2s;}
+.plan-card:hover{transform:translateY(-2px);}
+.plan-card.selected{transform:translateY(-2px);}
+
+.plan-card.basic::before{background:linear-gradient(90deg,#fbbf24,#f59e0b);}
+.plan-card.basic:hover,.plan-card.basic.selected{border-color:rgba(251,191,36,.5);box-shadow:0 0 24px rgba(251,191,36,.1);}
+.plan-card.basic::before{opacity:1;}
+
+.plan-card.pro::before{background:linear-gradient(90deg,#8b5cf6,#7c3aed);}
+.plan-card.pro:hover,.plan-card.pro.selected{border-color:rgba(139,92,246,.5);box-shadow:0 0 24px rgba(139,92,246,.1);}
+.plan-card.pro.selected::before,.plan-card.pro:hover::before{opacity:1;}
+
+.plan-card.elite::before{background:linear-gradient(90deg,#e8ff4d,#b8ff00);}
+.plan-card.elite:hover,.plan-card.elite.selected{border-color:rgba(232,255,77,.5);box-shadow:0 0 24px rgba(232,255,77,.1);}
+.plan-card.elite.selected::before,.plan-card.elite:hover::before{opacity:1;}
+
+.plan-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.plan-name-wrap{}
+.plan-icon{font-size:20px;margin-bottom:4px;}
+.plan-name{font-size:var(--t-base);font-weight:700;color:var(--ink-0);letter-spacing:-.01em;}
+.plan-tagline{font-size:var(--t-xs);color:var(--ink-3);margin-top:2px;}
+.plan-price-wrap{text-align:right;}
+.plan-price{font-size:28px;font-weight:800;letter-spacing:-.04em;color:var(--ink-0);font-family:var(--font-mono);line-height:1;}
+.plan-period{font-size:var(--t-xs);color:var(--ink-3);}
+.plan-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:700;margin-left:8px;vertical-align:middle;}
+.plan-badge.popular{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);color:#a78bfa;}
+.plan-badge.best{background:var(--accent-muted);border:1px solid var(--accent-ring);color:var(--accent);}
+.plan-features{display:flex;flex-direction:column;gap:7px;}
+.plan-feat{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);color:var(--ink-2);}
+.plan-feat svg{width:14px;height:14px;flex-shrink:0;color:var(--green);}
+.plan-select{margin-top:16px;width:100%;padding:10px;border:1px solid var(--border-1);border-radius:var(--r-md);font-size:var(--t-xs);font-weight:600;color:var(--ink-2);background:var(--surface-2);cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.plan-select:hover{background:var(--surface-3);color:var(--ink-0);}
+.plan-card.selected .plan-select{background:var(--accent);color:#0a0a0a;border-color:var(--accent);}
+
+/* CHECKOUT */
+.checkout-section{position:sticky;top:80px;}
+.checkout-box{background:var(--surface-1);border:1px solid var(--border-1);border-radius:var(--r-xl);padding:28px;position:relative;overflow:hidden;}
+.checkout-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.checkout-title{font-size:var(--t-base);font-weight:700;color:var(--ink-0);margin-bottom:20px;letter-spacing:-.01em;}
+.checkout-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-0);}
+.checkout-item:last-of-type{border-bottom:none;}
+.checkout-item-label{font-size:var(--t-sm);color:var(--ink-2);}
+.checkout-item-value{font-size:var(--t-sm);font-weight:600;color:var(--ink-0);font-family:var(--font-mono);}
+.checkout-total{display:flex;align-items:center;justify-content:space-between;padding:16px 0 0;margin-top:4px;}
+.checkout-total-label{font-size:var(--t-base);font-weight:700;color:var(--ink-0);}
+.checkout-total-price{font-size:24px;font-weight:800;color:var(--accent);font-family:var(--font-mono);letter-spacing:-.03em;}
+
+/* PAYMENT FORM */
+.pay-form{margin-top:20px;display:flex;flex-direction:column;gap:12px;}
+.pay-field{}
+.pay-label{font-size:var(--t-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;display:block;}
+.pay-input{width:100%;padding:11px 14px;font-size:var(--t-sm);color:var(--ink-0);background:var(--surface-2);border:1px solid var(--border-1);border-radius:var(--r-md);outline:none;transition:all .15s;font-family:var(--font-sans);}
+.pay-input::placeholder{color:var(--ink-4);}
+.pay-input:focus{border-color:rgba(232,255,77,.4);box-shadow:0 0 0 3px rgba(232,255,77,.07);}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pay-btn{width:100%;padding:14px;background:var(--accent);color:#0a0a0a;border:none;border-radius:var(--r-md);font-size:var(--t-base);font-weight:800;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.01em;margin-top:4px;}
+.pay-btn:hover{background:var(--accent-dim);transform:translateY(-1px);box-shadow:0 6px 24px rgba(232,255,77,.2);}
+.pay-btn:active{transform:translateY(0);}
+.pay-btn svg{width:16px;height:16px;}
+.pay-security{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:11px;color:var(--ink-4);}
+.pay-security svg{width:12px;height:12px;color:var(--green);}
+
+/* INCLUDES */
+.includes-section{margin-top:48px;}
+.includes-title{font-size:var(--t-xl);font-weight:700;color:var(--ink-0);letter-spacing:-.03em;margin-bottom:6px;}
+.includes-sub{font-size:var(--t-sm);color:var(--ink-3);margin-bottom:28px;}
+.includes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.inc-card{background:var(--surface-1);border:1px solid var(--border-0);border-radius:var(--r-xl);padding:22px;transition:all .15s;}
+.inc-card:hover{border-color:var(--border-2);}
+.inc-icon{width:40px;height:40px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border-1);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;}
+.inc-title{font-size:var(--t-sm);font-weight:700;color:var(--ink-0);margin-bottom:4px;}
+.inc-desc{font-size:var(--t-xs);color:var(--ink-3);line-height:1.6;}
+
+/* TRUST */
+.trust-row{display:flex;align-items:center;justify-content:center;gap:28px;margin:48px 0;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:var(--t-xs);color:var(--ink-3);font-weight:500;}
+.trust-item svg{width:14px;height:14px;color:var(--green);}
+
+/* SUCCESS MODAL */
+#successModal{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;}
+#successModal.show{display:flex;}
+.success-box{background:var(--surface-1);border:1px solid var(--border-1);border-radius:var(--r-2xl);padding:48px 40px;text-align:center;max-width:440px;width:100%;box-shadow:var(--shadow-xl);position:relative;overflow:hidden;}
+.success-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),#b8ff00);}
+.success-confetti{font-size:48px;margin-bottom:16px;display:block;animation:bounce-in .4s var(--ease-back) both;}
+@keyframes bounce-in{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.success-title{font-size:var(--t-xl);font-weight:800;color:var(--ink-0);letter-spacing:-.03em;margin-bottom:8px;}
+.success-sub{font-size:var(--t-sm);color:var(--ink-3);line-height:1.7;margin-bottom:28px;}
+.success-btn{display:block;padding:12px 32px;background:var(--accent);color:#0a0a0a;border:none;border-radius:var(--r-md);font-size:var(--t-sm);font-weight:700;cursor:pointer;text-decoration:none;transition:all .15s;}
+.success-btn:hover{background:var(--accent-dim);}
+
+@media(max-width:768px){.buy-main{grid-template-columns:1fr;}.checkout-section{position:static;}.includes-grid{grid-template-columns:1fr 1fr;}.trust-row{gap:16px;}.buy-nav{padding:0 16px;}}
+@media(max-width:480px){.includes-grid{grid-template-columns:1fr;}.pay-row{grid-template-columns:1fr;}}
+</style>
+<script>document.documentElement.style.background='#0a0a0a';</script>
+</head>
+<body>
+<div class="buy-page">
+
+<!-- NAV -->
+<nav class="buy-nav">
+  <a href="dashboard.html" class="buy-nav-logo"><div class="buy-nav-logo-mark">C3</div>Co3er</a>
+  <a href="dashboard.html" class="buy-back-btn">
+    <svg viewBox="0 0 13 13" fill="none"><path d="M8 2.5L4.5 6.5 8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to Library
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="buy-hero">
+  <div class="buy-hero-badge">🔓 Unlock Template</div>
+  <h1 class="buy-hero-title">Get <span class="project-name-display" id="heroProjectName">this template</span></h1>
+  <p class="buy-hero-sub">One-time payment. Full source code. No subscription. Lifetime access.</p>
+</div>
+
+<!-- MAIN -->
+<div class="buy-main">
+  <!-- PLANS -->
+  <div class="plans-section">
+    <div class="plans-title">Choose your plan</div>
+    <div class="plans-sub">All plans include full source code. Higher tiers unlock more templates.</div>
+    <div class="plans-grid">
+
+      <!-- BASIC -->
+      <div class="plan-card basic" id="planBasic" onclick="selectPlan('basic',9)">
+        <div class="plan-header">
+          <div class="plan-name-wrap">
+            <div class="plan-icon">⭐</div>
+            <div class="plan-name">Basic</div>
+            <div class="plan-tagline">Single template access</div>
+          </div>
+          <div class="plan-price-wrap">
+            <div class="plan-price">$9</div>
+            <div class="plan-period">one-time</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full source code of this template</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Lifetime access</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Commercial use license</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Email support (3 days)</div>
+        </div>
+        <div class="plan-select">Select Basic — $9</div>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card pro selected" id="planPro" onclick="selectPlan('pro',19)">
+        <div class="plan-header">
+          <div class="plan-name-wrap">
+            <div class="plan-icon">💎</div>
+            <div class="plan-name">Pro <span class="plan-badge popular">Most Popular</span></div>
+            <div class="plan-tagline">Template + 4 bonus templates</div>
+          </div>
+          <div class="plan-price-wrap">
+            <div class="plan-price">$19</div>
+            <div class="plan-period">one-time</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>This template + 4 similar ones</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Lifetime access to all 5</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Commercial use license</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority email support</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Setup documentation</div>
+        </div>
+        <div class="plan-select">Select Pro — $19</div>
+      </div>
+
+      <!-- ELITE -->
+      <div class="plan-card elite" id="planElite" onclick="selectPlan('elite',39)">
+        <div class="plan-header">
+          <div class="plan-name-wrap">
+            <div class="plan-icon">👑</div>
+            <div class="plan-name">Elite <span class="plan-badge best">Best Value</span></div>
+            <div class="plan-tagline">Full library access</div>
+          </div>
+          <div class="plan-price-wrap">
+            <div class="plan-price">$39</div>
+            <div class="plan-period">one-time</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited template access (30 days)</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>All 420+ templates included</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Commercial use license</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Discord server support</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Free updates for 1 year</div>
+          <div class="plan-feat"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>1-on-1 setup call (30 min)</div>
+        </div>
+        <div class="plan-select">Select Elite — $39</div>
+      </div>
+
+    </div>
+
+    <!-- INCLUDES -->
+    <div class="includes-section">
+      <div class="includes-title">What's included</div>
+      <div class="includes-sub">Every purchase includes everything you need to deploy immediately.</div>
+      <div class="includes-grid">
+        <div class="inc-card"><div class="inc-icon">📁</div><div class="inc-title">Full Source Code</div><div class="inc-desc">Complete, commented source code — no minified files or obfuscation.</div></div>
+        <div class="inc-card"><div class="inc-icon">📖</div><div class="inc-title">Documentation</div><div class="inc-desc">Setup guide, configuration docs, and deployment instructions.</div></div>
+        <div class="inc-card"><div class="inc-icon">🔄</div><div class="inc-title">Free Updates</div><div class="inc-desc">Get bug fixes and improvements pushed to your access.</div></div>
+        <div class="inc-card"><div class="inc-icon">⚡</div><div class="inc-title">Instant Download</div><div class="inc-desc">Access your files immediately after payment confirmation.</div></div>
+        <div class="inc-card"><div class="inc-icon">📄</div><div class="inc-title">Commercial License</div><div class="inc-desc">Use in client projects and commercial products freely.</div></div>
+        <div class="inc-card"><div class="inc-icon">🤖</div><div class="inc-title">Co3er AI Access</div><div class="inc-desc">Ask our AI for help setting up or customizing your template.</div></div>
+      </div>
+    </div>
+
+    <!-- TRUST -->
+    <div class="trust-row">
+      <div class="trust-item"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Secure checkout</div>
+      <div class="trust-item"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2,000+ happy developers</div>
+      <div class="trust-item"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money back guarantee</div>
+      <div class="trust-item"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No subscription required</div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="checkout-section">
+    <div class="checkout-box">
+      <div class="checkout-title">Order Summary</div>
+      <div class="checkout-item">
+        <span class="checkout-item-label">Template</span>
+        <span class="checkout-item-value" id="summaryName" style="font-family:var(--font-sans);max-width:140px;text-align:right;font-size:12px">—</span>
+      </div>
+      <div class="checkout-item">
+        <span class="checkout-item-label">Plan</span>
+        <span class="checkout-item-value" id="summaryPlan">Pro</span>
+      </div>
+      <div class="checkout-item">
+        <span class="checkout-item-label">License</span>
+        <span class="checkout-item-value">Commercial</span>
+      </div>
+      <div class="checkout-total">
+        <span class="checkout-total-label">Total</span>
+        <span class="checkout-total-price" id="summaryTotal">$19</span>
+      </div>
+
+      <!-- PAYMENT FORM -->
+      <div class="pay-form">
+        <div class="pay-field">
+          <label class="pay-label" for="payEmail">Email address</label>
+          <input class="pay-input" type="email" id="payEmail" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="pay-field">
+          <label class="pay-label" for="payCard">Card number</label>
+          <input class="pay-input" type="text" id="payCard" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" autocomplete="cc-number"/>
+        </div>
+        <div class="pay-row">
+          <div class="pay-field">
+            <label class="pay-label" for="payExp">Expiry</label>
+            <input class="pay-input" type="text" id="payExp" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)" autocomplete="cc-exp"/>
+          </div>
+          <div class="pay-field">
+            <label class="pay-label" for="payCvc">CVC</label>
+            <input class="pay-input" type="text" id="payCvc" placeholder="123" maxlength="4" autocomplete="cc-csc"/>
+          </div>
+        </div>
+        <div class="pay-field">
+          <label class="pay-label" for="payName">Name on card</label>
+          <input class="pay-input" type="text" id="payName" placeholder="Your full name" autocomplete="cc-name"/>
+        </div>
+        <button class="pay-btn" onclick="processPayment()">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1 8h14" stroke="currentColor" stroke-width="1.4"/><path d="M4 12h2M8 12h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Pay <span id="btnTotal">$19</span> — Get Instant Access
+        </button>
+        <div class="pay-security">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M6 1L2 2.5V6c0 2.5 2 4 4 4.5C10 10 12 8.5 12 6V2.5L6 1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M4 6l1.5 1.5 3-3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          256-bit SSL encryption · Powered by Stripe
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal">
+  <div class="success-box">
+    <span class="success-confetti">🎉</span>
+    <h2 class="success-title">You're in!</h2>
+    <p class="success-sub">Your payment was successful. A download link has been sent to your email. You can now access the full source code.</p>
+    <a href="dashboard.html" class="success-btn">Back to Library</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+// Read project from sessionStorage
+let selectedPlan = 'pro';
+let selectedPrice = 19;
+
+function init() {
+  const stored = sessionStorage.getItem('buying-project');
+  if (stored) {
+    try {
+      const { name, tier, price } = JSON.parse(stored);
+      document.getElementById('heroProjectName').textContent = name || 'this template';
+      document.getElementById('summaryName').textContent = name || '—';
+      // Pre-select the right tier
+      if (tier) { selectedPlan = tier; selectedPrice = price || getPriceForTier(tier); updateSummary(); highlightPlan(tier); }
+    } catch(e) {}
+  }
+  updateSummary();
+}
+
+function getPriceForTier(t) { return {basic:9,pro:19,elite:39}[t]||19; }
+
+function selectPlan(tier, price) {
+  selectedPlan = tier;
+  selectedPrice = price;
+  updateSummary();
+  highlightPlan(tier);
+}
+
+function highlightPlan(tier) {
+  ['basic','pro','elite'].forEach(t=>{
+    const el=document.getElementById('plan'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(el)el.classList.toggle('selected',t===tier);
+  });
+}
+
+function updateSummary() {
+  const labels={basic:'Basic Plan',pro:'Pro Plan',elite:'Elite Plan'};
+  document.getElementById('summaryPlan').textContent = labels[selectedPlan]||'Pro Plan';
+  document.getElementById('summaryTotal').textContent = '$'+selectedPrice;
+  document.getElementById('btnTotal').textContent = '$'+selectedPrice;
+}
+
+// Card formatting
+function fmtCard(el) {
+  let v=el.value.replace(/\D/g,'').slice(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+}
+function fmtExp(el) {
+  let v=el.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>=3)v=v.slice(0,2)+' / '+v.slice(2);
+  el.value=v;
+}
+
+function processPayment() {
+  const email=document.getElementById('payEmail').value.trim();
+  const card=document.getElementById('payCard').value.replace(/\s/g,'');
+  const exp=document.getElementById('payExp').value;
+  const cvc=document.getElementById('payCvc').value;
+  const name=document.getElementById('payName').value.trim();
+
+  if(!email||!email.includes('@')){alert('Please enter a valid email address.');return;}
+  if(card.length<16){alert('Please enter a valid card number.');return;}
+  if(exp.length<7){alert('Please enter a valid expiry date.');return;}
+  if(cvc.length<3){alert('Please enter a valid CVC.');return;}
+  if(!name){alert('Please enter the name on your card.');return;}
+
+  // Demo: show success after 1.5s
+  const btn=document.querySelector('.pay-btn');
+  btn.disabled=true;
+  btn.innerHTML='<div style="width:18px;height:18px;border:2px solid rgba(0,0,0,.2);border-top-color:#0a0a0a;border-radius:50%;animation:spin .7s linear infinite"></div>Processing…';
+  setTimeout(()=>{
+    btn.disabled=false;
+    btn.innerHTML='Pay $'+selectedPrice+' — Get Instant Access';
+    document.getElementById('successModal').classList.add('show');
+    sessionStorage.removeItem('buying-project');
+  },1800);
+}
+
+document.getElementById('successModal').addEventListener('click',function(e){
+  if(e.target===this)this.classList.remove('show');
+});
+
+window.addEventListener('DOMContentLoaded',init);
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "co3er-development",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build step'"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

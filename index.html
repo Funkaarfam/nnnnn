@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co3er Development — Websites, Bots & Digital Tools</title>
+  <meta name="description" content="Co3er Development builds professional websites, Discord bots, portfolios, and digital tools. Four builders. Serious craft." />
+  <meta name="keywords" content="web development, discord bots, portfolio design, Co3er, digital studio" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:title"       content="Co3er Development" />
+  <meta property="og:description" content="Websites, Bots & Digital Tools. Four builders. Serious craft." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://co3er.dev/" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <link rel="canonical"           href="https://co3er.dev/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8ff4d'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%230a0a0a'>C3</text></svg>" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>document.documentElement.style.background='#0a0a0a';</script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     MOBILE MENU
+════════════════════════════════════════════ -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-modal="true" aria-label="Navigation">
+  <div class="mob-section">
+    <p class="mob-section-label">Services</p>
+    <a class="mob-link" href="#services">
+      <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      Chatbot Development
+    </a>
+    <a class="mob-link" href="#services">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5C10 2.5 13 6 13 10s-3 7.5-3 7.5M10 2.5C10 2.5 7 6 7 10s3 7.5 3 7.5M2.5 10h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Web Development
+    </a>
+    <a class="mob-link" href="#services">
+      <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h6M10 13v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Portfolio Creation
+    </a>
+    <a class="mob-link" href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="5" width="15" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7l7.5 5 7.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Co3erMail
+    </a>
+  </div>
+  <div class="mob-section">
+    <p class="mob-section-label">Company</p>
+    <a class="mob-link" href="#about">About</a>
+    <a class="mob-link" href="#projects">Work</a>
+    <a class="mob-link" href="#team">Team</a>
+    <a class="mob-link" href="#testimonials">Reviews</a>
+    <a class="mob-link" href="terms.html">Terms</a>
+  </div>
+  <div class="mob-actions">
+    <a class="btn btn-ghost btn-lg" href="login.html">Log in</a>
+    <a class="btn btn-accent btn-lg" href="register.html">Get started →</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     ANNOUNCE BAR
+════════════════════════════════════════════ -->
+<div id="announce-bar" role="banner">
+  <span class="bar-text">v3 is live — bigger team, faster delivery.</span>
+  <a class="bar-link" href="#services">
+    See what's new
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 5.5h9M5.5 1l4.5 4.5L5.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <button class="bar-close" id="barClose" aria-label="Dismiss">✕</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<header id="navbar">
+  <div class="container">
+    <nav class="nav-wrap" aria-label="Primary">
+
+      <a href="/" class="nav-logo" aria-label="Co3er Development">
+        <div class="nav-logo-mark">
+          <!-- C3 wordmark as SVG -->
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 2C3.567 2 2 3.567 2 5.5V6.5C2 8.433 3.567 10 5.5 10H7" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 4.5h4M10 7.5h4" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="nav-logo-name">Co3er <span>Development</span></span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li class="nav-item">
+          <button class="nav-btn" aria-haspopup="true">
+            Services
+            <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="nav-drop" role="menu">
+            <a class="nav-drop-item" href="#services" role="menuitem">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Chatbot Development</div><div class="nav-drop-desc">Discord bots & automation</div></div>
+            </a>
+            <a class="nav-drop-item" href="#services" role="menuitem">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 2C8 2 10.5 4.5 10.5 8S8 14 8 14M8 2C8 2 5.5 4.5 5.5 8S8 14 8 14M2 8h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Web Development</div><div class="nav-drop-desc">Fast modern websites</div></div>
+            </a>
+            <a class="nav-drop-item" href="#services" role="menuitem">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 14h5M8 10v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Portfolio Creation</div><div class="nav-drop-desc">For devs, artists & brands</div></div>
+            </a>
+            <div class="nav-drop-sep"></div>
+            <a class="nav-drop-item" href="https://dropmail1.vercel.app/" target="_blank" rel="noopener" role="menuitem">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 6l6 4 6-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Co3erMail</div><div class="nav-drop-desc">Disposable email service</div></div>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-btn" aria-haspopup="true">
+            Work
+            <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="nav-drop" role="menu">
+            <a class="nav-drop-item" href="https://ukfahdii.vercel.app/" target="_blank" rel="noopener">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 13l3.5-3.5M13 3l-3.5 3.5M13 3H9M13 3v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.5" cy="11.5" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Fahdii Portfolio</div><div class="nav-drop-desc">Developer portfolio</div></div>
+            </a>
+            <a class="nav-drop-item" href="https://saad-ahmad-music.vercel.app/" target="_blank" rel="noopener">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8M6.5 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 2l5 1.5v2L8 4V2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">SaadAhmadMusic</div><div class="nav-drop-desc">Music artist website</div></div>
+            </a>
+            <a class="nav-drop-item" href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 6l6 4 6-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Co3erMail</div><div class="nav-drop-desc">TempMail utility</div></div>
+            </a>
+            <a class="nav-drop-item" href="https://talhaavaan.vercel.app/" target="_blank" rel="noopener">
+              <div class="nav-drop-icon">
+                <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 11l2.5-4L9 9.5l1.5-2.5L12 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div><div class="nav-drop-label">Talha VFX</div><div class="nav-drop-desc">VFX portfolio</div></div>
+            </a>
+          </div>
+        </li>
+
+        <li><a class="nav-btn" href="#team">Team</a></li>
+        <li><a class="nav-btn" href="#testimonials">Reviews</a></li>
+        <li><a class="nav-btn" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a class="nav-text-btn" href="login.html">Log in</a>
+        <a class="btn btn-accent btn-sm" href="register.html">Get started</a>
+        <button class="nav-ham" id="navHam" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <a class="hero-pill" href="#services">
+        <span class="hero-pill-tag">New</span>
+        <span class="hero-pill-text">Discord bot services now available</span>
+        <svg class="hero-pill-arrow" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <h1 class="hero-h1">
+        Digital solutions built<br>for the <em>modern web</em>
+      </h1>
+
+      <p class="hero-sub">
+        Co3er Development builds websites, Discord bots, portfolios, and tools — crafted by four builders who obsess over every detail.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-accent btn-xl" href="#contact">
+          Get started — it's free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-xl" href="#projects">View our work</a>
+      </div>
+
+      <div class="hero-proof">
+        <div class="hero-proof-item"><b>4</b>&nbsp;live projects</div>
+        <div class="proof-dot"></div>
+        <div class="hero-proof-item"><b>4</b>&nbsp;core builders</div>
+        <div class="proof-dot"></div>
+        <div class="hero-proof-item">Reply in&nbsp;<b>&lt;24h</b></div>
+        <div class="proof-dot"></div>
+        <div class="hero-proof-item"><b>100%</b>&nbsp;satisfaction</div>
+      </div>
+
+      <!-- Dashboard window -->
+      <div class="hero-window" aria-label="Co3er dashboard preview" role="img">
+        <div class="chrome">
+          <div class="chrome-bar">
+            <div class="chrome-dots">
+              <div class="cd cd-r"></div>
+              <div class="cd cd-y"></div>
+              <div class="cd cd-g"></div>
+            </div>
+            <div class="chrome-addr">app.co3er.dev / dashboard</div>
+          </div>
+          <div class="dash">
+            <!-- Sidebar -->
+            <aside class="dash-side">
+              <div class="dash-logo-row">
+                <div class="dash-logo-sq">
+                  <svg viewBox="0 0 12 12" fill="none"><path d="M4 10C2.9 10 2 9.1 2 8V6C2 4.9 2.9 4 4 4H6" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/><path d="M8 3.5h3M8 6h3" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <span class="dash-logo-name">Co3er</span>
+              </div>
+              <nav class="dash-nav">
+                <div class="dash-nav-row active">
+                  <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+                  Overview
+                </div>
+                <div class="dash-nav-row">
+                  <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 1.5C7 1.5 9.5 4 9.5 7S7 12.5 7 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  Projects
+                </div>
+                <div class="dash-nav-row">
+                  <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7" width="5" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+                  Bots
+                </div>
+                <div class="dash-sep"></div>
+                <div class="dash-nav-row">
+                  <svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="7.5" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 5l5.5 3 5.5-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  Mail
+                </div>
+                <div class="dash-nav-row">
+                  <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  Team
+                </div>
+              </nav>
+            </aside>
+
+            <!-- Main -->
+            <div class="dash-main">
+              <div class="dash-greeting">Good afternoon, Areez</div>
+              <div class="dash-kpi-row">
+                <div class="dash-kpi">
+                  <div class="dash-kpi-l">Projects</div>
+                  <div class="dash-kpi-v">4</div>
+                  <div class="dash-kpi-s up">↑ 2 this month</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-l">Bots Live</div>
+                  <div class="dash-kpi-v">2</div>
+                  <div class="dash-kpi-s">All running</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-l">Response</div>
+                  <div class="dash-kpi-v">&lt;24h</div>
+                  <div class="dash-kpi-s">Avg. reply</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-l">Rating</div>
+                  <div class="dash-kpi-v">100%</div>
+                  <div class="dash-kpi-s">Client score</div>
+                </div>
+              </div>
+              <div class="dash-table">
+                <div class="dash-th">
+                  <span>Project</span><span>Type</span><span>Date</span><span>Status</span>
+                </div>
+                <div class="dash-tr"><div class="dt-name">Fahdii Portfolio</div><div class="dt-type">Portfolio</div><div class="dt-date">2024-11</div><div><span class="dt-status ds-live">Live</span></div></div>
+                <div class="dash-tr"><div class="dt-name">SaadAhmadMusic</div><div class="dt-type">Artist</div><div class="dt-date">2024-10</div><div><span class="dt-status ds-live">Live</span></div></div>
+                <div class="dash-tr"><div class="dt-name">Co3erMail</div><div class="dt-type">Tool</div><div class="dt-date">2024-09</div><div><span class="dt-status ds-live">Live</span></div></div>
+                <div class="dash-tr"><div class="dt-name">Talha VFX</div><div class="dt-type">Portfolio</div><div class="dt-date">2025-01</div><div><span class="dt-status ds-build">Building</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-window-glow" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Logo bar -->
+<div class="logo-bar" aria-label="Technologies">
+  <div class="container">
+    <p class="logo-bar-label">Built with battle-tested technology</p>
+    <div class="logo-bar-row">
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 1L1 15h14L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Next.js
+      </div>
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></svg>
+        React
+      </div>
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Tailwind CSS
+      </div>
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 7l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Discord.js
+      </div>
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 1L1.5 5v6L8 15l6.5-4V5L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Vercel
+      </div>
+      <div class="logo-bar-item">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8.5c.5 1 1.5 1.5 2.5 1.5s2-.5 2.5-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Node.js
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="reveal">
+        <span class="eyebrow">About Co3er</span>
+        <h2 class="heading-lg">Small team.<br>Serious craft.</h2>
+        <p class="body-md">We're four builders — Areez, Fahad, Huzaifa, and Talha — who got obsessed with shipping great products and decided to make it official. When you hire Co3er, you work directly with the people who write the code.</p>
+        <p class="body-md">No middlemen. No juniors. No hand-holding required.</p>
+
+        <div class="about-list">
+          <div class="about-item">
+            <div class="about-item-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Direct access to builders — no account managers
+          </div>
+          <div class="about-item">
+            <div class="about-item-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Production-quality code — typed, documented, maintainable
+          </div>
+          <div class="about-item">
+            <div class="about-item-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Fast turnarounds — most projects ship within days
+          </div>
+          <div class="about-item">
+            <div class="about-item-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Post-launch support included on every engagement
+          </div>
+          <div class="about-item">
+            <div class="about-item-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Honest scoping — we'll tell you if something isn't worth building
+          </div>
+        </div>
+
+        <div class="about-ctas">
+          <a class="btn btn-white btn-lg" href="#contact">Start a conversation</a>
+          <a class="btn btn-ghost btn-lg" href="#projects">See the work →</a>
+        </div>
+      </div>
+
+      <div class="about-cards reveal rd1">
+        <div class="acard acard--wide acard--accent">
+          <div>
+            <span class="acard-num">4+</span>
+            <div class="acard-label">Projects shipped and live</div>
+          </div>
+          <div class="acard-spark">
+            <div class="spark-b" style="height:30%"></div>
+            <div class="spark-b" style="height:50%"></div>
+            <div class="spark-b" style="height:40%"></div>
+            <div class="spark-b" style="height:65%"></div>
+            <div class="spark-b" style="height:55%"></div>
+            <div class="spark-b" style="height:75%"></div>
+            <div class="spark-b hi" style="height:100%"></div>
+          </div>
+        </div>
+        <div class="acard">
+          <span class="acard-num">&lt;24h</span>
+          <div class="acard-label">Average response time</div>
+        </div>
+        <div class="acard">
+          <span class="acard-num">100%</span>
+          <div class="acard-label">Client satisfaction</div>
+        </div>
+        <div class="acard acard--wide" style="flex-direction:column;align-items:flex-start;">
+          <div class="acard-label" style="margin-bottom:12px;">Core team — 4 builders</div>
+          <div class="acard-team">
+            <div class="acard-av av-a" title="Areez">A</div>
+            <div class="acard-av av-b" title="Fahad">F</div>
+            <div class="acard-av av-c" title="Huzaifa">H</div>
+            <div class="acard-av av-d" title="Talha">T</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Services</span>
+      <h2 class="heading-lg">Everything you need,<br>nothing you don't</h2>
+    </div>
+
+    <div class="services-grid reveal rd1">
+
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 14.5h7M14.5 11v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="svc-title">Chatbot Development</h3>
+        <p class="svc-desc">Custom Discord bots built for real communities. Moderation, ticketing, music, games, verification, and full automation pipelines — production bots that run 24/7 without a hiccup.</p>
+        <div class="svc-tags"><span class="chip">Discord.js</span><span class="chip">Node.js</span><span class="chip">Slash Commands</span><span class="chip">Webhooks</span></div>
+        <a class="svc-link" href="#contact">Start a bot project <svg viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5C10 2.5 13 6 13 10s-3 7.5-3 7.5M10 2.5C10 2.5 7 6 7 10s3 7.5 3 7.5M2.5 10h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="svc-title">Web Development</h3>
+        <p class="svc-desc">Fast, responsive, SEO-ready websites and web applications. Next.js, React, or plain HTML/CSS — whatever best fits. Deployed to Vercel with CI/CD out of the box.</p>
+        <div class="svc-tags"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Vercel</span><span class="chip">SEO</span></div>
+        <a class="svc-link" href="#contact">Build a website <svg viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 17h6M10 13v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="svc-title">Portfolio Creation</h3>
+        <p class="svc-desc">Portfolios for developers, VFX artists, musicians, and brands. Custom layouts, motion, and domain setup included — designed to showcase your work the way it deserves.</p>
+        <div class="svc-tags"><span class="chip">Custom Design</span><span class="chip">Animations</span><span class="chip">Domain</span><span class="chip">Analytics</span></div>
+        <a class="svc-link" href="#contact">Get a portfolio <svg viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="5" width="15" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7l7.5 5 7.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="svc-title">TempMail &amp; Tools</h3>
+        <p class="svc-desc">Privacy-first utility tools. Co3erMail gives instant disposable email addresses — zero sign-up, zero storage, zero tracking. Open REST API for developers who need to integrate.</p>
+        <div class="svc-tags"><span class="chip">REST API</span><span class="chip">Serverless</span><span class="chip">Privacy-first</span><span class="chip">Instant</span></div>
+        <a class="svc-link" href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">Try Co3erMail <svg viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H5M11 1v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════ -->
+<section id="process" class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto;">
+      <span class="eyebrow">Process</span>
+      <h2 class="heading-lg">How we work</h2>
+      <p class="body-md" style="margin-top:16px;">Simple. Transparent. No surprises.</p>
+    </div>
+
+    <div class="process-grid reveal rd1">
+      <div class="process-step">
+        <span class="process-num">01</span>
+        <div class="process-icon">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M9 2v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h3 class="process-title">Tell us what you need</h3>
+        <p class="process-desc">Fill out the contact form or reach us on Discord. Describe your project — scope, deadline, budget. No jargon required. We'll ask the right questions.</p>
+      </div>
+
+      <div class="process-step">
+        <span class="process-num">02</span>
+        <div class="process-icon">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M4 4h10M4 8h7M4 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 10l2 2-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="process-title">We scope and build</h3>
+        <p class="process-desc">Clear proposal with deliverables and timeline. Once agreed, we build — with regular updates and open feedback throughout. You're never left wondering.</p>
+      </div>
+
+      <div class="process-step">
+        <span class="process-num">03</span>
+        <div class="process-icon">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="process-title">Launch and support</h3>
+        <p class="process-desc">We deploy to production, hand over all files and credentials. Post-launch support is included — we don't disappear when the invoice is paid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════════ -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Work</span>
+      <h2 class="heading-lg">Recent projects</h2>
+      <p class="body-md" style="margin-top:16px;">All of these are live. Click through and see for yourself.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="proj-card reveal">
+        <div class="proj-thumb">
+          <div class="proj-thumb-grid"></div>
+          <div class="proj-thumb-content">
+            <div class="proj-thumb-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13 3l9 9-9 9M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="proj-thumb-domain">ukfahdii.vercel.app</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-type">Developer Portfolio</div>
+          <h3 class="proj-title">Fahdii Portfolio</h3>
+          <p class="proj-desc">Personal portfolio for a developer, showcasing projects, skills, and work history. Custom-designed from scratch — no templates, no page builders.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+            <a class="proj-cta" href="https://ukfahdii.vercel.app/" target="_blank" rel="noopener">
+              View <svg viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H4M10 1v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card reveal rd1">
+        <div class="proj-thumb">
+          <div class="proj-thumb-grid"></div>
+          <div class="proj-thumb-content">
+            <div class="proj-thumb-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 19V6l12-3v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div class="proj-thumb-domain">saad-ahmad-music.vercel.app</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-type">Music Artist Website</div>
+          <h3 class="proj-title">SaadAhmadMusic</h3>
+          <p class="proj-desc">Full website for a music artist in Next.js. Embedded player, show dates, gallery, and streaming links. The fanbase noticed the day it launched.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Vercel</span></div>
+            <a class="proj-cta" href="https://saad-ahmad-music.vercel.app/" target="_blank" rel="noopener">
+              View <svg viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H4M10 1v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card reveal">
+        <div class="proj-thumb">
+          <div class="proj-thumb-grid"></div>
+          <div class="proj-thumb-content">
+            <div class="proj-thumb-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9l9 6 9-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="proj-thumb-domain">dropmail1.vercel.app</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-type">Utility Tool</div>
+          <h3 class="proj-title">Co3erMail</h3>
+          <p class="proj-desc">Instant disposable email. Zero sign-up, zero retention, zero tracking. Built for anonymous verifications with a developer REST API.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="chip">Node.js</span><span class="chip">REST API</span><span class="chip">Serverless</span></div>
+            <a class="proj-cta" href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">
+              View <svg viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H4M10 1v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card reveal rd1">
+        <div class="proj-thumb">
+          <div class="proj-thumb-grid"></div>
+          <div class="proj-thumb-content">
+            <div class="proj-thumb-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 17l4-7 2 3.5 2-2.5 3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="proj-thumb-domain">talhaavaan.vercel.app</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-type">VFX Portfolio</div>
+          <h3 class="proj-title">Talha VFX</h3>
+          <p class="proj-desc">Portfolio for a VFX editor and content creator. Showreel-first layout, filterable project grid, and cinematic transitions that match the quality of the work.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">GSAP</span></div>
+            <a class="proj-cta" href="https://talhaavaan.vercel.app/" target="_blank" rel="noopener">
+              View <svg viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H4M10 1v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     TEAM
+════════════════════════════════════════════ -->
+<section id="team" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Team</span>
+      <h2 class="heading-lg">The four people behind Co3er</h2>
+      <p class="body-md" style="margin-top:16px;">No middlemen. You always work with the people who actually build things.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <div class="team-header">
+          <div class="team-header-lines"></div>
+          <div class="team-header-accent" style="background:linear-gradient(90deg,#1d4ed8,transparent)"></div>
+          <div class="team-av av-areez">A</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Areez</div>
+          <div class="team-role">Co-Founder · Full-Stack</div>
+          <p class="team-bio">Backend systems, API design, and infrastructure. Ensures the code powering Co3er projects is clean, fast, and production-ready.</p>
+          <div class="team-links">
+            <a class="team-link" href="#contact">Hire</a>
+            <a class="team-link" href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal rd1">
+        <div class="team-header">
+          <div class="team-header-lines"></div>
+          <div class="team-header-accent" style="background:linear-gradient(90deg,#4338ca,transparent)"></div>
+          <div class="team-av av-fahad">F</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Fahad</div>
+          <div class="team-role">Co-Founder · Frontend</div>
+          <p class="team-bio">Frontend architecture and UI/UX. Builds interfaces that are fast, accessible, and pixel-perfect. See his portfolio at ukfahdii.vercel.app.</p>
+          <div class="team-links">
+            <a class="team-link" href="https://ukfahdii.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
+            <a class="team-link" href="#contact">Hire</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal rd2">
+        <div class="team-header">
+          <div class="team-header-lines"></div>
+          <div class="team-header-accent" style="background:linear-gradient(90deg,#0f766e,transparent)"></div>
+          <div class="team-av av-huzaifa">H</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Huzaifa</div>
+          <div class="team-role">Co-Founder · Bot Dev</div>
+          <p class="team-bio">Discord bot specialist and automation engineer. Builds systems using Discord.js and Node.js that keep running without babysitting.</p>
+          <div class="team-links">
+            <a class="team-link" href="#contact">Hire</a>
+            <a class="team-link" href="#">Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal rd3">
+        <div class="team-header">
+          <div class="team-header-lines"></div>
+          <div class="team-header-accent" style="background:linear-gradient(90deg,#374151,transparent)"></div>
+          <div class="team-av av-talha">T</div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Talha</div>
+          <div class="team-role">Co-Founder · Design &amp; VFX</div>
+          <p class="team-bio">Visual design, motion graphics, and VFX. Makes sure everything doesn't just work — it looks remarkable. Portfolio at talhaavaan.vercel.app.</p>
+          <div class="team-links">
+            <a class="team-link" href="https://talhaavaan.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
+            <a class="team-link" href="#contact">Hire</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Reviews</span>
+      <h2 class="heading-lg">What clients say</h2>
+      <p class="body-md" style="margin-top:16px;">We let the work speak. These are from real people.</p>
+    </div>
+
+    <div class="testi-grid">
+
+      <blockquote class="testi-card reveal">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+        </div>
+        <p class="testi-text">Co3er built our music website faster than expected and it looked better than anything I'd seen from agencies charging triple the price. The fanbase noticed the same day it launched.</p>
+        <footer class="testi-attribution">
+          <div class="testi-av" style="background:linear-gradient(135deg,#6d28d9,#7c3aed)">S</div>
+          <div><cite class="testi-name-val">Saad Ahmad</cite><div class="testi-handle">Singer · @saadahmadmusic</div></div>
+        </footer>
+      </blockquote>
+
+      <blockquote class="testi-card reveal rd1">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+        </div>
+        <p class="testi-text">They understood exactly what visual identity my VFX portfolio needed — dark, cinematic, professional. Delivered on time with clean, maintainable code and zero hand-holding.</p>
+        <footer class="testi-attribution">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">T</div>
+          <div><cite class="testi-name-val">Talha Avaan</cite><div class="testi-handle">VFX Editor · @talhaavaan</div></div>
+        </footer>
+      </blockquote>
+
+      <blockquote class="testi-card reveal rd2">
+        <div class="testi-stars">
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+          <svg class="testi-star" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L7 1z"/></svg>
+        </div>
+        <p class="testi-text">The Discord bot built for our 8,000-member community has been running flawlessly for four months. Moderation, tickets, verification — all automated exactly as spec'd. Not a single incident.</p>
+        <footer class="testi-attribution">
+          <div class="testi-av" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">M</div>
+          <div><cite class="testi-name-val">Mike.dev</cite><div class="testi-handle">Community Manager</div></div>
+        </footer>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA BAND
+════════════════════════════════════════════ -->
+<section id="cta-band">
+  <div class="cta-orb" aria-hidden="true"></div>
+  <div class="cta-grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div>
+        <h2 class="heading-md">Ready to build something?</h2>
+        <p class="body-md">Tell us what you need. We'll respond within 24 hours with an honest assessment — even if that means recommending a different path.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-accent btn-xl" href="#contact">Start a project</a>
+        <a class="btn btn-ghost btn-xl" href="#projects">See the work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="contact-title heading-md">Let's work<br>together</h2>
+        <p class="contact-intro body-sm">Have a project in mind? A question about our process? Drop us a message and one of the team will reply directly — no bots, no templates, no delays.</p>
+        <div class="contact-info-list">
+          <div class="contact-row">
+            <div class="contact-row-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 6l6 4 6-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div><div class="contact-row-label">Email</div><div class="contact-row-val">co3er@gmail.com</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M13.5 2.5c-3.5-.5-7 0-9 3.5-1.5 2.5-1 5 .5 6.5 0 0-.5 1.5-2 2 1.5 0 3-.5 4-1.5 1 .5 2 .5 3 .5 3.5 0 6.5-2.5 6.5-5.5S13.5 2.5 13.5 2.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="contact-row-label">Discord</div><div class="contact-row-val">discord.gg/co3er</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div><div class="contact-row-label">Response Time</div><div class="contact-row-val">Within 24 hours</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="7" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 13.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div><div class="contact-row-label">Location</div><div class="contact-row-val">Remote — worldwide</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal rd1">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cf-name">Full name</label>
+              <input class="form-control" type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-email">Email address</label>
+              <input class="form-control" type="email" id="cf-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-service">Service needed</label>
+            <select class="form-control" id="cf-service" name="service">
+              <option value="">Select a service…</option>
+              <option value="web">Web Development</option>
+              <option value="bot">Discord Bot</option>
+              <option value="portfolio">Portfolio Design</option>
+              <option value="tool">Tool / TempMail</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-budget">Approximate budget</label>
+            <select class="form-control" id="cf-budget" name="budget">
+              <option value="">Prefer not to say</option>
+              <option value="small">Under $100</option>
+              <option value="mid">$100 – $500</option>
+              <option value="large">$500 – $2,000</option>
+              <option value="enterprise">$2,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-message">Tell us about your project</label>
+            <textarea class="form-control" id="cf-message" name="message" placeholder="Describe what you need, your timeline, and any relevant details…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="formBtn">
+            Send message
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          <div class="footer-brand-logo">
+            <svg viewBox="0 0 14 12" fill="none"><path d="M5.5 2C3.567 2 2 3.567 2 5.5V6.5C2 8.433 3.567 10 5.5 10H7" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/><path d="M10 4.5h4M10 7.5h4" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <span class="footer-brand-text">Co3er Development</span>
+        </div>
+        <p class="footer-brand-desc">A digital studio building websites, bots, portfolios, and tools. Founded by four builders who care about craft over noise.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M6 12c-3.3.5-3.3-1.9-4.5-2.2M11 14v-2.5c0-.7-.1-1-.4-1.3 1.5-.2 3-1 3-3.8 0-.8-.3-1.5-.8-2.1.1-.3.3-1.2-.1-2.3 0 0-.7-.2-2.2.8-1.3-.4-2.7-.4-4 0C5.3 1.9 4.6 2.1 4.6 2.1c-.4 1.1-.2 2 0 2.3-.5.6-.8 1.3-.8 2.1 0 2.8 1.5 3.6 3 3.8-.2.2-.4.6-.4 1.3V14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="footer-social" href="https://discord.gg/" target="_blank" rel="noopener" aria-label="Discord">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M13 2.5c-3-.5-6 0-8 3.5-1.5 2.5-1 5 .5 6.5 0 0-.5 1.5-2 2 1.5 0 3-.5 4-1.5.8.3 1.7.5 2.5.5 3 0 5.5-2.5 5.5-5.5S13 2.5 13 2.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 8a.5.5 0 100-1 .5.5 0 000 1zM10.5 8a.5.5 0 100-1 .5.5 0 000 1z" fill="currentColor"/></svg>
+          </a>
+          <a class="footer-social" href="https://twitter.com/" target="_blank" rel="noopener" aria-label="X / Twitter">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M12.6 2h2.4l-5.2 5.9L16 14h-4.8L7.9 10l-3.8 4H1.7l5.5-6.3L1.5 2h4.9l3 4 3.2-4zm-.8 10.8h1.3L4.3 3.2H2.9l8.9 9.6z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Services">
+        <div class="footer-col-title">Services</div>
+        <div class="footer-col-links">
+          <a href="#services">Web Development</a>
+          <a href="#services">Discord Bots</a>
+          <a href="#services">Portfolio Design</a>
+          <a href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">Co3erMail</a>
+        </div>
+      </nav>
+
+      <nav aria-label="Projects">
+        <div class="footer-col-title">Projects</div>
+        <div class="footer-col-links">
+          <a href="https://ukfahdii.vercel.app/" target="_blank" rel="noopener">Fahdii Portfolio</a>
+          <a href="https://saad-ahmad-music.vercel.app/" target="_blank" rel="noopener">SaadAhmadMusic</a>
+          <a href="https://dropmail1.vercel.app/" target="_blank" rel="noopener">Co3erMail</a>
+          <a href="https://talhaavaan.vercel.app/" target="_blank" rel="noopener">Talha VFX</a>
+        </div>
+      </nav>
+
+      <nav aria-label="Company">
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col-links">
+          <a href="#about">About</a>
+          <a href="#team">Team</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact">Contact</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024–2025 Co3er Development. All rights reserved.</p>
+      <div class="footer-status-row">
+        <div class="status-pulse" aria-hidden="true"></div>
+        All systems operational
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sign In — Co3er Development</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8ff4d'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%230a0a0a'>C3</text></svg>"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+<style>
+body{min-height:100vh;display:flex;align-items:stretch;background:var(--surface-0);}
+.auth-page{display:flex;width:100%;min-height:100vh;}
+.auth-left{width:46%;background:var(--surface-1);border-right:1px solid var(--border-0);display:flex;flex-direction:column;padding:48px;position:relative;overflow:hidden;}
+.auth-left::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,var(--border-0) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;opacity:.6;}
+.auth-left::after{content:'';position:absolute;bottom:-120px;left:-120px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,255,77,.06),transparent 70%);pointer-events:none;}
+.auth-left-logo{position:relative;z-index:1;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-0);font-weight:700;font-size:17px;letter-spacing:-.03em;margin-bottom:auto;}
+.auth-logo-mark{width:32px;height:32px;background:var(--accent);color:#0a0a0a;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:var(--font-mono);}
+.auth-left-content{position:relative;z-index:1;margin-bottom:auto;}
+.auth-left-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:var(--accent-dark);border:1px solid var(--accent-ring);border-radius:var(--r-pill);font-size:11px;font-weight:600;color:var(--accent);font-family:var(--font-mono);letter-spacing:.06em;margin-bottom:24px;}
+.auth-left-badge .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);}
+.auth-left-title{font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.05;color:var(--ink-0);margin-bottom:14px;}
+.auth-left-title span{color:var(--accent);}
+.auth-left-desc{font-size:var(--t-sm);color:var(--ink-3);line-height:1.7;max-width:340px;}
+.auth-features{margin-top:40px;display:flex;flex-direction:column;gap:14px;}
+.auth-feature{display:flex;align-items:center;gap:10px;font-size:var(--t-sm);color:var(--ink-3);}
+.auth-feature-icon{width:22px;height:22px;border-radius:50%;background:var(--accent-dark);border:1px solid var(--accent-ring);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent);}
+.auth-feature-icon svg{width:11px;height:11px;}
+.auth-left-footer{position:relative;z-index:1;font-size:11px;color:var(--ink-4);display:flex;gap:16px;}
+.auth-left-footer a{color:var(--ink-4);text-decoration:none;transition:color .12s;}
+.auth-left-footer a:hover{color:var(--ink-2);}
+
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 32px;}
+.auth-form-wrap{width:100%;max-width:400px;}
+.auth-form-header{margin-bottom:32px;}
+.auth-form-title{font-size:var(--t-xl);font-weight:700;letter-spacing:-.03em;color:var(--ink-0);margin-bottom:6px;}
+.auth-form-sub{font-size:var(--t-sm);color:var(--ink-3);}
+.auth-form-sub a{color:var(--accent);text-decoration:none;}
+.auth-form-sub a:hover{text-decoration:underline;}
+.auth-field{margin-bottom:18px;}
+.auth-label{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px;}
+.auth-input{width:100%;padding:11px 14px;font-size:var(--t-sm);color:var(--ink-0);background:var(--surface-2);border:1px solid var(--border-1);border-radius:var(--r-md);outline:none;transition:all .15s;font-family:var(--font-sans);}
+.auth-input::placeholder{color:var(--ink-4);}
+.auth-input:focus{border-color:rgba(232,255,77,.45);box-shadow:0 0 0 3px rgba(232,255,77,.08);background:var(--surface-3);}
+.auth-input.error{border-color:rgba(239,68,68,.5);box-shadow:0 0 0 3px rgba(239,68,68,.08);}
+.auth-input-group{position:relative;}
+.auth-input-group .auth-input{padding-right:44px;}
+.auth-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--ink-3);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:color .12s;}
+.auth-eye:hover{color:var(--ink-1);}
+.auth-forgot{display:flex;justify-content:flex-end;margin-top:-10px;margin-bottom:18px;}
+.auth-forgot a{font-size:var(--t-xs);color:var(--ink-3);text-decoration:none;transition:color .12s;}
+.auth-forgot a:hover{color:var(--accent);}
+
+.auth-error-box{display:none;align-items:flex-start;gap:10px;padding:12px 14px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:var(--r-md);margin-bottom:18px;font-size:var(--t-xs);color:#fca5a5;line-height:1.5;}
+.auth-error-box.show{display:flex;}
+.auth-success-box{display:none;align-items:flex-start;gap:10px;padding:12px 14px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);border-radius:var(--r-md);margin-bottom:18px;font-size:var(--t-xs);color:#86efac;line-height:1.5;}
+.auth-success-box.show{display:flex;}
+
+.auth-btn{width:100%;padding:12px;font-size:var(--t-sm);font-weight:700;letter-spacing:-.01em;background:var(--ink-0);color:var(--surface-0);border:1px solid var(--ink-0);border-radius:var(--r-md);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-sans);}
+.auth-btn:hover{background:var(--ink-1);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.auth-spinner{width:16px;height:16px;border:2px solid rgba(0,0,0,.2);border-top-color:#0a0a0a;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#loginPanel,#verifyPanel{transition:opacity .2s;}
+#verifyPanel{display:none;}
+
+@media(max-width:768px){.auth-left{display:none;}.auth-right{padding:32px 20px;}}
+</style>
+<script src="assets/js/transitions.js"></script>
+<script>document.documentElement.style.background='#0a0a0a';</script>
+</head>
+<body>
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <a href="index.html" class="auth-left-logo">
+      <div class="auth-logo-mark">C3</div>Co3er
+    </a>
+    <div class="auth-left-content">
+      <div class="auth-left-badge"><span class="dot"></span>420+ Source Files</div>
+      <h1 class="auth-left-title">The source code<br>library for <span>builders</span></h1>
+      <p class="auth-left-desc">Access 420+ Discord bot and web development source files. Copy, learn, deploy.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>180+ Discord bot templates</div>
+        <div class="auth-feature"><div class="auth-feature-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>240+ Website source files</div>
+        <div class="auth-feature"><div class="auth-feature-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Co3er AI — context-aware assistant</div>
+        <div class="auth-feature"><div class="auth-feature-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Save bookmarks, search everything</div>
+      </div>
+    </div>
+    <div class="auth-left-footer">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html">Back to site</a>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <!-- LOGIN PANEL -->
+      <div id="loginPanel">
+        <div class="auth-form-header">
+          <h2 class="auth-form-title">Welcome back</h2>
+          <p class="auth-form-sub">Don't have an account? <a href="register.html">Sign up free</a></p>
+        </div>
+        <div class="auth-error-box" id="errBox">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.5v3M7 9.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span id="errMsg"></span>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="loginEmail">Email</label>
+          <input class="auth-input" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="loginPass">Password</label>
+          <div class="auth-input-group">
+            <input class="auth-input" type="password" id="loginPass" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <button class="auth-eye" type="button" onclick="togglePw('loginPass',this)" tabindex="-1">
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1.5 8s2.5-5 6.5-5 6.5 5 6.5 5-2.5 5-6.5 5S1.5 8 1.5 8z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="auth-forgot"><a href="#">Forgot password?</a></div>
+        <button class="auth-btn" id="loginBtn" onclick="doLogin()">
+          <span id="loginBtnText">Sign in</span>
+          <span class="auth-spinner" id="loginSpinner"></span>
+        </button>
+      </div>
+
+      <!-- VERIFY PANEL -->
+      <div id="verifyPanel">
+        <div class="auth-form-header">
+          <h2 class="auth-form-title">Verify your email</h2>
+          <p class="auth-form-sub">We sent a link to <strong id="verifyEmail" style="color:var(--ink-1)"></strong></p>
+        </div>
+        <div class="auth-success-box show">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 7l2 2 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Check your inbox and click the link to verify your account, then come back and sign in.</span>
+        </div>
+        <button class="auth-btn" onclick="resendVerification()" style="margin-bottom:12px;">Resend verification email</button>
+        <button class="auth-btn" onclick="showLogin()" style="background:var(--surface-2);color:var(--ink-1);border-color:var(--border-1);">Back to sign in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAm42rtVNuR4R42PXOQ7Gfmh5jWyRjHgBk",
+  authDomain: "co3er-development.firebaseapp.com",
+  projectId: "co3er-development",
+  storageBucket: "co3er-development.firebasestorage.app",
+  messagingSenderId: "1058242412770",
+  appId: "1:1058242412770:web:e6bcfde422500c96161ebb",
+  measurementId: "G-HRNYJHVMF4"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Already logged in → go to dashboard
+onAuthStateChanged(auth, user => {
+  if (user && user.emailVerified) {
+    window.location.href = 'dashboard.html';
+  }
+});
+
+let _currentUser = null;
+
+window.doLogin = async function () {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  const btn   = document.getElementById('loginBtn');
+  const spinner = document.getElementById('loginSpinner');
+  const text  = document.getElementById('loginBtnText');
+  clearErrors();
+  if (!email || !pass) { showError('Please fill in all fields.'); return; }
+  btn.disabled = true; text.style.display = 'none'; spinner.style.display = 'block';
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    const user = cred.user;
+    if (!user.emailVerified) {
+      _currentUser = user;
+      showUnverified(email);
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  } catch (e) {
+    showError(friendlyError(e.code));
+  } finally {
+    btn.disabled = false; text.style.display = 'inline'; spinner.style.display = 'none';
+  }
+};
+
+window.resendVerification = async function () {
+  if (!_currentUser) { showError('Please sign in first.'); return; }
+  try {
+    await sendEmailVerification(_currentUser);
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('verifyPanel').style.display = 'block';
+    document.getElementById('verifyEmail').textContent = _currentUser.email;
+  } catch (e) { showError('Could not send email. Try again shortly.'); }
+};
+
+window.showLogin = function () {
+  document.getElementById('verifyPanel').style.display = 'none';
+  document.getElementById('loginPanel').style.display = 'block';
+};
+
+function showUnverified(email) {
+  document.getElementById('loginPanel').style.display = 'none';
+  document.getElementById('verifyPanel').style.display = 'block';
+  document.getElementById('verifyEmail').textContent = email;
+}
+
+function showError(msg) {
+  const b = document.getElementById('errBox'); b.classList.add('show');
+  document.getElementById('errMsg').textContent = msg;
+}
+function clearErrors() { document.getElementById('errBox').classList.remove('show'); }
+
+function friendlyError(code) {
+  const m = { 'auth/user-not-found':'No account with that email.', 'auth/wrong-password':'Incorrect password.', 'auth/invalid-credential':'Invalid email or password.', 'auth/too-many-requests':'Too many attempts. Try again later.', 'auth/invalid-email':'Please enter a valid email.', 'auth/network-request-failed':'Network error. Check your connection.' };
+  return m[code] || 'Something went wrong. Please try again.';
+}
+
+window.togglePw = function(id, btn) {
+  const inp = document.getElementById(id);
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  btn.querySelector('svg').innerHTML = isText
+    ? '<path d="M1.5 8s2.5-5 6.5-5 6.5 5 6.5 5-2.5 5-6.5 5S1.5 8 1.5 8z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/>'
+    : '<path d="M2 2l12 12M6.5 3.5A6.5 5 0 0114.5 8s-.8 1.6-2.2 2.8M9.5 12.5A6.5 5 0 011.5 8s.6-1.2 1.8-2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>';
+};
+</script>
+</body>
+</html>

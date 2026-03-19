@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — Co3er Development</title>
+  <meta name="description" content="Create your Co3er Development account."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8ff4d'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%230a0a0a'>C3</text></svg>"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-0);
+    }
+    .auth-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 48px;
+      background: var(--surface-1);
+      border-right: 1px solid var(--border-0);
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-left::before {
+      content: '';
+      position: absolute;
+      bottom: -120px; right: -120px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(232,255,77,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .auth-left-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink-0);
+      font-weight: 700; font-size: 18px; letter-spacing: -0.02em;
+    }
+    .auth-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--accent); color: #0a0a0a;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+    .auth-left-content {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0;
+    }
+    .auth-left-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-muted); border: 1px solid var(--accent-ring);
+      color: var(--accent); font-size: var(--t-xs); font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: var(--r-pill); width: fit-content; margin-bottom: 24px;
+    }
+    .auth-left-badge .dot { width:5px;height:5px;background:var(--accent);border-radius:50%; }
+    .auth-left-title {
+      font-size: clamp(28px,3vw,42px); font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.03em; color: var(--ink-0); margin-bottom: 16px;
+    }
+    .auth-left-title span { color: var(--accent); }
+    .auth-left-desc { font-size:var(--t-base);color:var(--ink-2);line-height:1.65;max-width:360px;margin-bottom:40px; }
+
+    /* STEP INDICATOR */
+    .reg-steps {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .reg-step {
+      display: flex; align-items: flex-start; gap: 14px; position: relative;
+    }
+    .reg-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 13px; top: 28px;
+      width: 1px; height: 32px;
+      background: var(--border-1);
+    }
+    .reg-step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--surface-3); border: 1px solid var(--border-1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: var(--t-xs); font-weight: 700; color: var(--ink-2);
+      flex-shrink: 0; font-family: var(--font-mono);
+    }
+    .reg-step.done .reg-step-num { background: var(--accent-muted); border-color: var(--accent-ring); color: var(--accent); }
+    .reg-step-info { padding-bottom: 28px; }
+    .reg-step-title { font-size:var(--t-sm); font-weight:600; color:var(--ink-1); margin-bottom:2px; }
+    .reg-step-desc  { font-size:var(--t-xs); color:var(--ink-3); }
+
+    .auth-left-footer { font-size:var(--t-xs);color:var(--ink-3); }
+    .auth-left-footer a { color:var(--ink-2);text-decoration:none; }
+    .auth-left-footer a:hover { color:var(--ink-0); }
+
+    /* RIGHT */
+    .auth-right { display:flex;align-items:center;justify-content:center;padding:40px 48px; }
+    .auth-form-wrap { width:100%;max-width:420px; }
+    .auth-form-header { margin-bottom:28px; }
+    .auth-form-title { font-size:var(--t-2xl);font-weight:700;letter-spacing:-0.03em;color:var(--ink-0);margin-bottom:6px; }
+    .auth-form-sub { font-size:var(--t-sm);color:var(--ink-2); }
+    .auth-form-sub a { color:var(--accent);text-decoration:none;font-weight:500; }
+    .auth-form-sub a:hover { text-decoration:underline; }
+
+    .auth-field { margin-bottom:14px; }
+    .auth-label { display:block;font-size:var(--t-sm);font-weight:500;color:var(--ink-1);margin-bottom:6px; }
+    .auth-input {
+      width:100%; background:var(--surface-2); border:1px solid var(--border-1);
+      border-radius:var(--r-md); padding:11px 14px; font-size:var(--t-base);
+      color:var(--ink-0); outline:none; transition:border-color 0.15s,box-shadow 0.15s;
+    }
+    .auth-input::placeholder { color:var(--ink-4); }
+    .auth-input:focus { border-color:rgba(232,255,77,0.4);box-shadow:0 0 0 3px rgba(232,255,77,0.08); }
+    .auth-input.error { border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,0.1); }
+
+    .auth-input-group { position:relative; }
+    .auth-input-group .auth-input { padding-right:44px; }
+    .auth-eye {
+      position:absolute;right:12px;top:50%;transform:translateY(-50%);
+      background:none;border:none;color:var(--ink-3);cursor:pointer;padding:4px;
+      display:flex;align-items:center;transition:color 0.15s;
+    }
+    .auth-eye:hover { color:var(--ink-1); }
+
+    /* PASSWORD STRENGTH */
+    .pw-strength { margin-top:8px; }
+    .pw-strength-bar {
+      height: 3px; background: var(--surface-3); border-radius: var(--r-pill); overflow: hidden; margin-bottom: 5px;
+    }
+    .pw-strength-fill {
+      height: 100%; border-radius: var(--r-pill); transition: width 0.3s, background 0.3s;
+      width: 0%;
+    }
+    .pw-strength-label { font-size:var(--t-xs);color:var(--ink-3); }
+
+    /* TWO COLS */
+    .auth-grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+
+    .auth-error-box {
+      display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);
+      border-radius:var(--r-md);padding:12px 14px;font-size:var(--t-sm);color:#fca5a5;
+      margin-bottom:16px;gap:8px;align-items:flex-start;
+    }
+    .auth-error-box.show { display:flex; }
+
+    .auth-submit {
+      width:100%;padding:12px;font-size:var(--t-base);font-weight:600;
+      border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;
+      gap:8px;margin-top:8px;
+    }
+    .auth-submit:disabled { opacity:0.6;cursor:not-allowed;transform:none!important; }
+
+    .spinner {
+      width:16px;height:16px;border:2px solid rgba(10,10,10,0.3);
+      border-top-color:#0a0a0a;border-radius:50%;animation:spin 0.7s linear infinite;display:none;
+    }
+    @keyframes spin { to{transform:rotate(360deg);} }
+
+    .auth-terms {
+      font-size:var(--t-xs);color:var(--ink-3);margin-top:12px;line-height:1.5;text-align:center;
+    }
+    .auth-terms a { color:var(--ink-2);text-decoration:none; }
+    .auth-terms a:hover { color:var(--accent); }
+
+    /* VERIFY PANEL */
+    .verify-panel { display:none;text-align:center;padding:20px 0; }
+    .verify-icon {
+      width:72px;height:72px;background:var(--accent-muted);border:1px solid var(--accent-ring);
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      margin:0 auto 24px;color:var(--accent);
+    }
+    .verify-title { font-size:var(--t-xl);font-weight:700;letter-spacing:-0.02em;color:var(--ink-0);margin-bottom:10px; }
+    .verify-desc { font-size:var(--t-sm);color:var(--ink-2);line-height:1.7;margin-bottom:28px; }
+    .verify-desc strong { color:var(--ink-1); }
+    .verify-steps { text-align:left;background:var(--surface-1);border:1px solid var(--border-1);border-radius:var(--r-lg);padding:20px;margin-bottom:20px; }
+    .verify-step { display:flex;align-items:center;gap:12px;font-size:var(--t-sm);color:var(--ink-2);padding:6px 0; }
+    .verify-step:not(:last-child) { border-bottom:1px solid var(--border-0); }
+    .vs-num { width:22px;height:22px;background:var(--surface-3);border-radius:50%;font-size:11px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono); }
+    .verify-resend { font-size:var(--t-xs);color:var(--ink-3);margin-top:14px; }
+    .verify-resend button { color:var(--accent);font-weight:500;background:none;border:none;cursor:pointer;font-size:inherit; }
+    .verify-resend button:hover { text-decoration:underline; }
+
+    @media(max-width:768px){
+      .auth-page{grid-template-columns:1fr;}
+      .auth-left{display:none;}
+      .auth-right{padding:32px 24px;align-items:flex-start;padding-top:60px;}
+      .auth-grid-2{grid-template-columns:1fr;}
+    }
+  </style>
+  <script src="assets/js/transitions.js"></script>
+<script>document.documentElement.style.background='#0a0a0a';</script>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- LEFT -->
+  <div class="auth-left">
+    <a href="index.html" class="auth-left-logo">
+      <div class="auth-logo-mark">C3</div>
+      Co3er
+    </a>
+    <div class="auth-left-content">
+      <div class="auth-left-badge"><span class="dot"></span>Free access</div>
+      <h1 class="auth-left-title">Join the<br><span>Co3er</span><br>community.</h1>
+      <p class="auth-left-desc">Create your free account in seconds and unlock our full library of source files.</p>
+      <div class="reg-steps">
+        <div class="reg-step done">
+          <div class="reg-step-num">1</div>
+          <div class="reg-step-info">
+            <div class="reg-step-title">Create your account</div>
+            <div class="reg-step-desc">Fill in your name, email & password</div>
+          </div>
+        </div>
+        <div class="reg-step">
+          <div class="reg-step-num">2</div>
+          <div class="reg-step-info">
+            <div class="reg-step-title">Verify your email</div>
+            <div class="reg-step-desc">Click the link we send you</div>
+          </div>
+        </div>
+        <div class="reg-step">
+          <div class="reg-step-num">3</div>
+          <div class="reg-step-info">
+            <div class="reg-step-title">Access your dashboard</div>
+            <div class="reg-step-desc">Browse Discord bots & web projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-left-footer">
+      <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · © 2025 Co3er Development
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <!-- REGISTER FORM -->
+      <div id="regPanel">
+        <div class="auth-form-header">
+          <h2 class="auth-form-title">Create account</h2>
+          <p class="auth-form-sub">Already have one? <a href="login.html">Sign in</a></p>
+        </div>
+
+        <div id="errorBox" class="auth-error-box">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="errorText"></span>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="auth-field">
+            <label class="auth-label" for="regFirst">First name</label>
+            <input class="auth-input" id="regFirst" type="text" placeholder="Zaid" autocomplete="given-name"/>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="regLast">Last name</label>
+            <input class="auth-input" id="regLast" type="text" placeholder="Khan" autocomplete="family-name"/>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="regEmail">Email address</label>
+          <input class="auth-input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="regPass">Password</label>
+          <div class="auth-input-group">
+            <input class="auth-input" id="regPass" type="password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+            <button class="auth-eye" onclick="togglePass('regPass',this)" type="button" aria-label="Toggle">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+          <div class="pw-strength" id="pwStrength" style="display:none">
+            <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwFill"></div></div>
+            <span class="pw-strength-label" id="pwLabel"></span>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="regConfirm">Confirm password</label>
+          <div class="auth-input-group">
+            <input class="auth-input" id="regConfirm" type="password" placeholder="Re-enter password" autocomplete="new-password"/>
+            <button class="auth-eye" onclick="togglePass('regConfirm',this)" type="button" aria-label="Toggle">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-accent auth-submit" id="regBtn" onclick="doRegister()">
+          <span id="regBtnText">Create account</span>
+          <span class="spinner" id="regSpinner"></span>
+        </button>
+
+        <p class="auth-terms">
+          By creating an account you agree to our
+          <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <!-- VERIFY PANEL -->
+      <div class="verify-panel" id="verifyPanel">
+        <div class="verify-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 8l10 7 10-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="verify-title">Verify your email</h3>
+        <p class="verify-desc">
+          We sent a verification link to<br>
+          <strong id="verifyEmailDisplay"></strong>
+        </p>
+        <div class="verify-steps">
+          <div class="verify-step">
+            <div class="vs-num">1</div>
+            Open the email from Co3er Development
+          </div>
+          <div class="verify-step">
+            <div class="vs-num">2</div>
+            Click the "Verify email" button inside
+          </div>
+          <div class="verify-step">
+            <div class="vs-num">3</div>
+            Come back and <a href="login.html" style="color:var(--accent);text-decoration:none">sign in</a>
+          </div>
+        </div>
+        <a href="login.html" class="btn btn-accent auth-submit" style="text-decoration:none;display:flex">
+          Go to sign in →
+        </a>
+        <p class="verify-resend">
+          Didn't get it? <button id="resendBtn" onclick="resendEmail()">Resend verification</button>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    sendEmailVerification,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAm42rtVNuR4R42PXOQ7Gfmh5jWyRjHgBk",
+    authDomain: "co3er-development.firebaseapp.com",
+    projectId: "co3er-development",
+    storageBucket: "co3er-development.firebasestorage.app",
+    messagingSenderId: "1058242412770",
+    appId: "1:1058242412770:web:e6bcfde422500c96161ebb",
+    measurementId: "G-HRNYJHVMF4"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, user => {
+    if (user && user.emailVerified) window.location.href = 'dashboard.html';
+  });
+
+  let _newUser = null;
+
+  window.doRegister = async function () {
+    const first   = document.getElementById('regFirst').value.trim();
+    const last    = document.getElementById('regLast').value.trim();
+    const email   = document.getElementById('regEmail').value.trim();
+    const pass    = document.getElementById('regPass').value;
+    const confirm = document.getElementById('regConfirm').value;
+    const btn     = document.getElementById('regBtn');
+    const spinner = document.getElementById('regSpinner');
+    const text    = document.getElementById('regBtnText');
+
+    clearError();
+
+    if (!first || !email || !pass) { showError('Please fill in all required fields.'); return; }
+    if (pass.length < 8)          { showError('Password must be at least 8 characters.'); return; }
+    if (pass !== confirm)         { showError('Passwords do not match.'); return; }
+
+    btn.disabled = true;
+    text.style.display = 'none';
+    spinner.style.display = 'block';
+
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, { displayName: first + (last ? ' ' + last : '') });
+      await sendEmailVerification(cred.user);
+      _newUser = cred.user;
+
+      document.getElementById('regPanel').style.display = 'none';
+      document.getElementById('verifyPanel').style.display = 'block';
+      document.getElementById('verifyEmailDisplay').textContent = email;
+    } catch (e) {
+      showError(friendlyError(e.code));
+    } finally {
+      btn.disabled = false;
+      text.style.display = 'inline';
+      spinner.style.display = 'none';
+    }
+  };
+
+  window.resendEmail = async function () {
+    if (!_newUser) return;
+    const btn = document.getElementById('resendBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sent!';
+    try { await sendEmailVerification(_newUser); } catch(e) {}
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Resend verification'; }, 30000);
+  };
+
+  function showError(msg) {
+    document.getElementById('errorText').textContent = msg;
+    document.getElementById('errorBox').classList.add('show');
+  }
+  function clearError() {
+    document.getElementById('errorBox').classList.remove('show');
+  }
+  function friendlyError(code) {
+    const map = {
+      'auth/email-already-in-use': 'An account with this email already exists.',
+      'auth/invalid-email':        'Please enter a valid email address.',
+      'auth/weak-password':        'Password is too weak. Use at least 8 characters.',
+      'auth/network-request-failed':'Network error. Check your connection.',
+    };
+    return map[code] || 'Something went wrong. Please try again.';
+  }
+
+  window.checkStrength = function (val) {
+    const wrap  = document.getElementById('pwStrength');
+    const fill  = document.getElementById('pwFill');
+    const label = document.getElementById('pwLabel');
+    if (!val) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    let score = 0;
+    if (val.length >= 8)  score++;
+    if (val.length >= 12) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      { pct:'20%', color:'#ef4444', text:'Very weak'  },
+      { pct:'40%', color:'#f97316', text:'Weak'       },
+      { pct:'60%', color:'#eab308', text:'Fair'       },
+      { pct:'80%', color:'#3b82f6', text:'Strong'     },
+      { pct:'100%',color:'#22c55e', text:'Very strong'},
+    ];
+    const l = levels[Math.min(score, 4)];
+    fill.style.width      = l.pct;
+    fill.style.background = l.color;
+    label.textContent     = l.text;
+    label.style.color     = l.color;
+  };
+
+  window.togglePass = function (id, btn) {
+    const input = document.getElementById(id);
+    const isPass = input.type === 'password';
+    input.type = isPass ? 'text' : 'password';
+    btn.innerHTML = isPass
+      ? `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 3l14 14M8.5 8.6A2.5 2.5 0 0112 12.4M6.4 6.5C4.7 7.6 3.3 9 2 10s3 6 8 6c1.5 0 2.9-.4 4.1-1M10 4c5 0 8 6 8 6s-.8 1.6-2.3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  };
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+</script>
+
+<!-- AI CHAT WIDGET (same as login) -->
+<style>
+#regChat{position:fixed;bottom:24px;right:24px;z-index:999;font-family:var(--font-sans,system-ui,sans-serif);}
+#rcFab{width:52px;height:52px;border-radius:50%;background:#e8ff4d;color:#0a0a0a;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(232,255,77,.4);transition:all .2s;}
+#rcFab:hover{transform:scale(1.08);}
+#rcBubble{position:absolute;bottom:64px;right:0;width:340px;background:#111;border:1px solid #242424;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;flex-direction:column;}
+#rcBubble.open{display:flex;}
+.rc-head{padding:14px 16px;border-bottom:1px solid #1e1e1e;display:flex;align-items:center;gap:10px;}
+.rc-av{width:34px;height:34px;background:linear-gradient(135deg,#e8ff4d,#b8ff00);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.rc-head-info{flex:1;}
+.rc-head-name{font-size:13px;font-weight:700;color:#f0f0f0;}
+.rc-status{font-size:10px;color:#4ade80;display:flex;align-items:center;gap:3px;}
+.rc-status::before{content:'';width:5px;height:5px;background:#4ade80;border-radius:50%;}
+.rc-close{width:26px;height:26px;border-radius:50%;background:#1e1e1e;border:1px solid #2a2a2a;color:#888;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.rc-close:hover{color:#f0f0f0;}
+.rc-msgs{height:280px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.rc-msgs::-webkit-scrollbar{width:3px;}
+.rc-msgs::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px;}
+.rc-msg{display:flex;flex-direction:column;gap:3px;max-width:88%;}
+.rc-msg.user{align-self:flex-end;align-items:flex-end;}
+.rc-msg.bot{align-self:flex-start;}
+.rc-bbl{padding:9px 13px;border-radius:14px;font-size:12.5px;line-height:1.6;}
+.rc-msg.user .rc-bbl{background:#e8ff4d;color:#0a0a0a;font-weight:500;border-bottom-right-radius:3px;}
+.rc-msg.bot .rc-bbl{background:#1e1e1e;color:#d0d0d0;border:1px solid #2a2a2a;border-bottom-left-radius:3px;}
+.rc-time{font-size:10px;color:#555;padding:0 3px;}
+.rc-typing{display:flex;align-items:center;gap:4px;padding:9px 13px;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:14px;border-bottom-left-radius:3px;width:fit-content;}
+.rc-dot{width:5px;height:5px;background:#555;border-radius:50%;animation:rcdot 1.2s infinite;}
+.rc-dot:nth-child(2){animation-delay:.2s;}
+.rc-dot:nth-child(3){animation-delay:.4s;}
+@keyframes rcdot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.rc-suggest{padding:6px 11px;background:#1a1a1a;border:1px solid #242424;border-radius:8px;font-size:11px;color:#a0a0a0;cursor:pointer;text-align:left;transition:all .12s;margin:0 12px 4px;}
+.rc-suggest:hover{background:#242424;color:#e0e0e0;}
+.rc-inp-row{padding:10px 12px;border-top:1px solid #1e1e1e;display:flex;gap:8px;align-items:flex-end;}
+.rc-inp-wrap{flex:1;background:#1a1a1a;border:1px solid #242424;border-radius:12px;padding:7px 12px;transition:border-color .15s;}
+.rc-inp-wrap:focus-within{border-color:rgba(232,255,77,.3);}
+.rc-inp{background:none;border:none;outline:none;font-size:12.5px;color:#e0e0e0;width:100%;font-family:inherit;resize:none;max-height:80px;line-height:1.4;}
+.rc-inp::placeholder{color:#555;}
+.rc-send{width:30px;height:30px;border-radius:50%;background:#e8ff4d;border:none;color:#0a0a0a;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .12s;}
+.rc-send:hover{background:#d4eb44;transform:scale(1.05);}
+.rc-send:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+</style>
+<div id="regChat">
+  <div id="rcBubble">
+    <div class="rc-head">
+      <div class="rc-av">🤖</div>
+      <div class="rc-head-info"><div class="rc-head-name">Co3er AI</div><div class="rc-status">Online</div></div>
+      <button class="rc-close" onclick="rcToggle()"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 1.5l8 8M9.5 1.5l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="rc-msgs" id="rcMsgs"></div>
+    <div id="rcSugg">
+      <button class="rc-suggest" onclick="rcUse('What happens after I register?')">What happens after I register?</button>
+      <button class="rc-suggest" onclick="rcUse('Why do I need to verify my email?')">Why do I need to verify my email?</button>
+      <button class="rc-suggest" onclick="rcUse('What is Co3er Development?')">What is Co3er Development?</button>
+    </div>
+    <div class="rc-inp-row">
+      <div class="rc-inp-wrap">
+        <textarea class="rc-inp" id="rcInp" placeholder="Ask anything…" rows="1" onkeydown="rcKey(event)" oninput="rcResize(this)"></textarea>
+      </div>
+      <button class="rc-send" id="rcSend" onclick="rcSendMsg()"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11.5 6.5H1M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <button id="rcFab" onclick="rcToggle()" title="AI Assistant">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="3" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 9h10M6 12.5h6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 16l-4 3.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+<script>
+(function(){
+  let rcOpen=false,rcHist=[],rcBusy=false;
+  window.rcToggle=function(){rcOpen=!rcOpen;document.getElementById('rcBubble').classList.toggle('open',rcOpen);if(rcOpen&&!rcHist.length)rcBot("Hi! I'm **Co3er AI**. I can help you get set up on Co3er — registration steps, email verification, or any questions.\n\nWhat do you need?");};
+  window.rcKey=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();rcSendMsg();}};
+  window.rcResize=function(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px';};
+  window.rcUse=function(t){document.getElementById('rcInp').value=t;rcSendMsg();};
+  window.rcSendMsg=async function(){
+    if(rcBusy)return;
+    const inp=document.getElementById('rcInp'),txt=inp.value.trim();if(!txt)return;
+    inp.value='';inp.style.height='auto';
+    document.getElementById('rcSugg').style.display='none';
+    rcUser(txt);rcHist.push({role:'user',content:txt});
+    rcBusy=true;document.getElementById('rcSend').disabled=true;
+    const tid=rcTyping();
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,
+          system:'You are Co3er AI on the registration page of Co3er Development — a source code library platform for Discord bots and web projects. Help users understand the registration process, email verification (required before login), password requirements, and what they can do once signed up. Be concise and welcoming.',
+          messages:rcHist.slice(-8)})});
+      const d=await res.json();
+      const r=d.content?.[0]?.text||"I'm having trouble responding. Please try again.";
+      rcRemove(tid);rcHist.push({role:'assistant',content:r});rcBot(r);
+    }catch{rcRemove(tid);rcBot("Sorry, I can't connect right now. Try again soon!");}
+    rcBusy=false;document.getElementById('rcSend').disabled=false;
+  };
+  function rcUser(t){const m=document.getElementById('rcMsgs');m.innerHTML+=`<div class="rc-msg user"><div class="rc-bbl">${rEsc(t)}</div><div class="rc-time">${rTs()}</div></div>`;m.scrollTop=m.scrollHeight;}
+  function rcBot(t){const m=document.getElementById('rcMsgs');m.innerHTML+=`<div class="rc-msg bot"><div class="rc-bbl">${rFmt(t)}</div><div class="rc-time">${rTs()}</div></div>`;m.scrollTop=m.scrollHeight;}
+  function rcTyping(){const id='rct'+Date.now();const m=document.getElementById('rcMsgs');m.innerHTML+=`<div class="rc-msg bot" id="${id}"><div class="rc-typing"><span class="rc-dot"></span><span class="rc-dot"></span><span class="rc-dot"></span></div></div>`;m.scrollTop=m.scrollHeight;return id;}
+  function rcRemove(id){document.getElementById(id)?.remove();}
+  function rFmt(t){t=t.replace(/`([^`]+)`/g,'<code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px">$1</code>');t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');t=t.replace(/\n/g,'<br>');return t;}
+  function rEsc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function rTs(){return new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});}
+})();
+</script>
+</body>
+</html>

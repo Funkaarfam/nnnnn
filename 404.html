@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page not found | Co3er Development</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='white'>C3</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .error-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--c-border) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.5;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+    }
+    .error-content { position: relative; z-index: 1; }
+    .error-code {
+      font-size: clamp(100px, 20vw, 180px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      color: var(--c-bg-inset);
+      margin-bottom: 8px;
+      user-select: none;
+      font-family: var(--font-head);
+    }
+    .error-title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .error-sub {
+      font-size: var(--text-base);
+      color: var(--c-text-2);
+      max-width: 360px;
+      margin: 0 auto var(--space-8);
+      line-height: 1.65;
+    }
+    .error-actions {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .error-nav {
+      position: absolute;
+      top: var(--space-6);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+  <script>
+    (function(){
+      var t = localStorage.getItem('co3er-theme') ||
+              (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Minimal nav -->
+  <div class="error-nav">
+    <a href="/" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-0.02em;color:var(--c-text);text-decoration:none;">
+      <div style="width:28px;height:28px;background:var(--c-text);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--c-bg);font-size:9px;font-weight:800;">C3</div>
+      Co3er
+    </a>
+  </div>
+
+  <div class="error-page">
+    <div class="error-bg" aria-hidden="true"></div>
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 class="error-title">Page not found</h1>
+      <p class="error-sub">
+        This page doesn't exist or has been moved. Let's get you back to somewhere useful.
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">← Back to home</a>
+        <a href="/#contact" class="btn btn-outline">Contact us</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
